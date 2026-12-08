@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Practice Quiz | The Success Academy</title>
+  <link rel="icon" type="image/png" href="../assets/logo-icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { green: '#3E8E2E', dark: '#1B4314', light: '#F4F9F4', gold: '#D99B26' } },
+          fontFamily: { heading: ['"Plus Jakarta Sans"', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-brand-light/40 text-slate-800 font-body antialiased min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <img src="../assets/logo-icon.png" alt="Logo" class="h-10 w-10 object-contain" />
+        <span class="font-heading font-extrabold text-brand-dark text-base sm:text-lg">THE SUCCESS ACADEMY</span>
+      </a>
+      <a href="../index.html" class="text-sm font-semibold text-brand-green hover:underline">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 w-full flex-1 space-y-6">
+    <div class="bg-white p-6 rounded-2xl border border-slate-200">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-green">Weekly CBT Assessment</span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-1">Online Chapter-Wise Practice Test</h1>
+      <p class="text-sm text-slate-600 mt-2">Enter your full name and class carefully before starting. You can view your score and correct answers immediately after submitting.</p>
+    </div>
+
+    <!-- Google Form Quiz Container -->
+    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs p-2 sm:p-4">
+      <!-- Jab aap Google Form banayein, to Send > Embed (<>) se src link yahan paste karein -->
+      <div class="text-center py-12 px-4 bg-brand-light/60 rounded-xl border border-dashed border-brand-green/40">
+        <img src="../assets/logo-icon.png" alt="Quiz" class="w-14 h-14 mx-auto mb-3" />
+        <h2 class="text-lg font-bold text-brand-dark">Next Weekly Online Test Link Will Appear Here</h2>
+        <p class="text-sm text-slate-600 max-w-md mx-auto mt-1">Ask Kaushal Sir for the active test schedule or request a practice test link on WhatsApp.</p>
+        <a href="https://wa.me/919608600842?text=Hello%20Kaushal%20Sir,%20please%20share%20the%20latest%20Online%20Quiz%20link."
+           target="_blank"
+           class="inline-block mt-4 px-5 py-2.5 rounded-xl bg-brand-green text-white text-sm font-semibold hover:bg-brand-dark transition">
+          Request Active Quiz Link →
+        </a>
+      </div>
+
+      <!-- NOTE: Google Form milne ke baad upar wale div ko hata kar niche wali line uncomment karein:
+      <iframe src="YOUR_GOOGLE_FORM_EMBED_LINK_HERE" width="100%" height="850" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+      -->
+    </div>
+  </main>
+
+  <footer class="bg-brand-dark text-white text-center py-5 text-xs">
+    © 2026 The Success Academy • Helpline: +91 96086 00842
+  </footer>
+</body>
+</html>

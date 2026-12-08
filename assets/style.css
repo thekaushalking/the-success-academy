@@ -1,0 +1,30 @@
+:root {
+  --brand-green: #3E8E2E;
+  --brand-dark: #1B4314;
+  --brand-light: #F4F9F4;
+  --brand-gold: #D99B26;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Smooth Card Hover Effect */
+.tsa-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.tsa-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(27, 67, 20, 0.12);
+}
+
+/* Loading Skeleton Animation */
+.skeleton {
+  background: linear-gradient(90deg, #f0f4f0 25%, #e2ece2 50%, #f0f4f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

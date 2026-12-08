@@ -1,7 +1,6 @@
 const SHEET_ID = "1jK2RQxyfolu92Y0KjQSTV8d8r__jXPRePx1JThssQj8";
-const CACHE_TIME_MS = 5 * 60 * 1000; // 5 minutes cache for ultra-fast loading
+const CACHE_TIME_MS = 5 * 60 * 1000; // 5 minutes cache
 
-// CSV parser jo quotes aur line breaks ko safely handle karta hai
 function parseCSV(csvText) {
   const rows = [];
   let row = [];
@@ -67,9 +66,8 @@ async function fetchSheetTab(tabName) {
   return data;
 }
 
-// Manual refresh button ke liye
 function forceRefreshData() {
-  ["Notices", "Batches", "Homework", "Toppers"].forEach(tab => {
+  ["Notices", "Batches", "Homework", "Toppers", "Reviews"].forEach(tab => {
     localStorage.removeItem(`tsa_sheet_${tab}`);
   });
   location.reload();
@@ -77,15 +75,17 @@ function forceRefreshData() {
 
 async function initGoogleSheetsData() {
   try {
-    const [notices, batches, toppers] = await Promise.all([
+    const [notices, batches, toppers, reviews] = await Promise.all([
       fetchSheetTab("Notices"),
       fetchSheetTab("Batches"),
-      fetchSheetTab("Toppers")
+      fetchSheetTab("Toppers"),
+      fetchSheetTab("Reviews").catch(() => [])
     ]);
 
     renderNotices(notices);
     renderBatches(batches);
     renderToppers(toppers);
+    renderReviews(reviews);
   } catch (err) {
     console.error("Sheet sync error:", err);
   }
@@ -150,8 +150,7 @@ function renderBatches(batches) {
 
 function renderToppers(toppers) {
   const grid = document.getElementById("live-toppers-grid");
-  if (!grid) return;
-  if (!toppers.length) return;
+  if (!grid || !toppers.length) return;
 
   grid.innerHTML = toppers.map(t => `
     <div class="tsa-card bg-white rounded-2xl p-6 border border-slate-200 text-center relative overflow-hidden">
@@ -163,4 +162,36 @@ function renderToppers(toppers) {
       <p class="text-xs text-slate-500 mt-2">${t.Subject}</p>
     </div>
   `).join("");
+}
+
+function renderReviews(reviews) {
+  const grid = document.getElementById("live-reviews-grid");
+  if (!grid) return;
+  if (!reviews.length) {
+    grid.innerHTML = `<p class="col-span-full text-center text-slate-500 text-sm">Student and parent reviews will appear here shortly.</p>`;
+    return;
+  }
+
+  grid.innerHTML = reviews.map(r => {
+    const stars = "★".repeat(Math.min(5, Math.max(1, parseInt(r.Rating) || 5)));
+    const initials = (r.Name || "S").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
+    return `
+      <div class="tsa-card bg-white p-6 rounded-2xl border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="text-brand-gold text-base tracking-wider mb-3">${stars}</div>
+          <p class="text-sm text-slate-700 leading-relaxed italic">"${r.Review}"</p>
+        </div>
+        <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100">
+          <div class="w-10 h-10 rounded-full bg-brand-dark text-white font-bold text-xs flex items-center justify-center shrink-0">
+            ${initials}
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-brand-dark">${r.Name}</h4>
+            <p class="text-xs text-brand-green font-medium">${r.Role}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
 }

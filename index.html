@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Success Academy | Build Strong Foundation, Score Excellent Marks</title>
+  <meta name="description" content="Best coaching institute for Class 9th, 10th (CBSE & BSEB) and Entrance Exams. Build strong foundation and score excellent marks." />
+  
+  <!-- Security Headers -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Favicon (Tree Logo) -->
+  <link rel="icon" type="image/png" href="assets/logo-icon.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#3E8E2E',
+              dark: '#1B4314',
+              light: '#F4F9F4',
+              gold: '#D99B26'
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="bg-white text-slate-800 font-body antialiased selection:bg-brand-green selection:text-white">
+
+  <!-- Modular Sections (Har section alag file se load hoga) -->
+  <div id="sec-navbar"></div>
+  <main>
+    <div id="sec-hero"></div>
+    <div id="sec-notice"></div>
+    <div id="sec-courses"></div>
+    <div id="sec-batches"></div>
+    <div id="sec-toppers"></div>
+    <div id="sec-why-us"></div>
+  </main>
+  <div id="sec-footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/security.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/sheets-engine.js"></script>
+</body>
+</html>

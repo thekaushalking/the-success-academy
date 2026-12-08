@@ -4,10 +4,10 @@ async function loadComponent(elementId, filePath) {
 
   try {
     const response = await fetch(filePath);
-    if (!response.ok) throw new Error(`Failed to load ${filePath}`);
+    if (!response.ok) return;
     container.innerHTML = await response.text();
   } catch (error) {
-    console.warn(error.message);
+    console.warn(`Skipping ${filePath}`);
   }
 }
 
@@ -16,14 +16,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     loadComponent("sec-navbar", "components/navbar.html"),
     loadComponent("sec-hero", "components/hero.html"),
     loadComponent("sec-notice", "components/live-notice.html"),
+    loadComponent("sec-results", "components/results-stats.html"),
+    loadComponent("sec-director", "components/director.html"),
+    loadComponent("sec-mission", "components/mission-vision.html"),
     loadComponent("sec-courses", "components/courses.html"),
-    loadComponent("sec-batches", "components/batches.html"),
-    loadComponent("sec-toppers", "components/toppers.html"),
+    loadComponent("sec-special-9-10", "components/class9-10-special.html"),
+    loadComponent("sec-methodology", "components/methodology.html"),
     loadComponent("sec-why-us", "components/why-us.html"),
+    loadComponent("sec-toppers", "components/toppers.html"),
+    loadComponent("sec-reviews", "components/reviews.html"),
+    loadComponent("sec-gallery", "components/gallery.html"),
+    loadComponent("sec-batches", "components/batches.html"),
+    loadComponent("sec-faq", "components/faq.html"),
+    loadComponent("sec-cta", "components/cta-banner.html"),
     loadComponent("sec-footer", "components/footer.html")
   ]);
 
-  // Sections load hone ke baad Google Sheets ka live data fetch karein
   if (typeof initGoogleSheetsData === "function") {
     initGoogleSheetsData();
   }

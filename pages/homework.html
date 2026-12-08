@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Homework | The Success Academy</title>
+  <link rel="icon" type="image/png" href="../assets/logo-icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { green: '#3E8E2E', dark: '#1B4314', light: '#F4F9F4', gold: '#D99B26' }
+          },
+          fontFamily: { heading: ['"Plus Jakarta Sans"', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="bg-brand-light/40 text-slate-800 font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Simple Top Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <img src="../assets/logo-icon.png" alt="Logo" class="h-10 w-10 object-contain" />
+        <span class="font-heading font-extrabold text-brand-dark text-base sm:text-lg">THE SUCCESS ACADEMY</span>
+      </a>
+      <a href="../index.html" class="text-sm font-semibold text-brand-green hover:underline">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 w-full flex-1">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-green">Student Desk</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-dark">Daily Class Homework</h1>
+      </div>
+
+      <!-- Class Filter & Refresh -->
+      <div class="flex items-center gap-2">
+        <select id="class-filter" onchange="filterHomework()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-brand-dark focus:outline-none focus:border-brand-green">
+          <option value="ALL">All Classes</option>
+          <option value="Class 9th">Class 9th</option>
+          <option value="Class 10th">Class 10th</option>
+        </select>
+        <button onclick="forceRefreshData()" class="px-3.5 py-2 rounded-xl bg-brand-green text-white text-sm font-semibold hover:bg-brand-dark transition">
+          ↻ Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Homework Cards Container -->
+    <div id="homework-list" class="space-y-4">
+      <div class="h-24 rounded-2xl skeleton"></div>
+      <div class="h-24 rounded-2xl skeleton"></div>
+    </div>
+  </main>
+
+  <footer class="bg-brand-dark text-white text-center py-5 text-xs">
+    © 2026 The Success Academy • Helpline: +91 96086 00842
+  </footer>
+
+  <script src="../js/sheets-engine.js"></script>
+  <script>
+    let allHomework = [];
+
+    async function loadHomeworkPage() {
+      try {
+        allHomework = await fetchSheetTab("Homework");
+        renderHomeworkCards(allHomework);
+      } catch (e) {
+        document.getElementById("homework-list").innerHTML =
+          `<div class="p-6 bg-white rounded-2xl border border-slate-200 text-center text-slate-600">Unable to load homework right now. Please refresh or contact Kaushal Sir on WhatsApp (9608600842).</div>`;
+      }
+    }
+
+    function filterHomework() {
+      const selected = document.getElementById("class-filter").value;
+      if (selected === "ALL") {
+        renderHomeworkCards(allHomework);
+      } else {
+        const filtered = allHomework.filter(item => (item.Class || "").toLowerCase() === selected.toLowerCase());
+        renderHomeworkCards(filtered);
+      }
+    }
+
+    function renderHomeworkCards(items) {
+      const box = document.getElementById("homework-list");
+      if (!items.length) {
+        box.innerHTML = `<div class="p-8 bg-white rounded-2xl border border-slate-200 text-center text-slate-500">No homework posted for this selection yet.</div>`;
+        return;
+      }
+
+      box.innerHTML = items.map(hw => {
+        const pdfBtn = (hw.PdfLink && hw.PdfLink !== "#")
+          ? `<a href="${hw.PdfLink}" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-light text-brand-dark hover:bg-brand-green hover:text-white text-xs font-bold transition">Download Worksheet PDF ↗</a>`
+          : "";
+
+        return `
+          <div class="tsa-card bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-brand-dark text-white">${hw.Class}</span>
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-brand-dark">${hw.Subject}</span>
+                <span class="text-xs font-medium text-slate-500">📅 ${hw.Date}</span>
+              </div>
+              <p class="text-base font-semibold text-slate-800 pt-1">${hw.Task}</p>
+            </div>
+            <div class="shrink-0">${pdfBtn}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", loadHomeworkPage);
+  </script>
+</body>
+</html>
